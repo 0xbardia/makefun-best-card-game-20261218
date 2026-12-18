@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall — Duel of the Four Currents</title>
+<link rel="stylesheet" href="styles/table.css">
+<link rel="stylesheet" href="styles/cards.css">
+<link rel="stylesheet" href="styles/screens.css">
+</head>
+<body>
+<div id="stage-wrap">
+  <div id="stage">
+    <div id="felt-glow"></div>
+    <div id="ember-field"></div>
+
+    <!-- Opponent strip: portrait, life, hand backs, deck -->
+    <header id="foe-strip" class="strip">
+      <div class="hero-card" id="foe-hero">
+        <div class="hero-face" id="foe-face">🧙</div>
+        <div class="hero-meta">
+          <div class="hero-name">THE ASHEN WARDEN</div>
+          <div class="life-bar"><div class="life-fill foe-fill" id="foe-life-fill"></div></div>
+          <div class="hero-sub"><span class="life-num" id="foe-life">24</span><span class="life-heart">♥</span>
+            <span class="intent" id="foe-intent">Intent: gathering…</span></div>
+        </div>
+      </div>
+      <div id="foe-hand" aria-label="Opponent hand"></div>
+      <div class="deck-pile" id="foe-deck"><div class="deck-back"></div><div class="deck-count" id="foe-deck-count">21</div><div class="deck-label">WARDEN<br>DECK</div></div>
+    </header>
+
+    <!-- Boards -->
+    <section id="foe-board" class="board" aria-label="Warden board"></section>
+
+    <div id="midline">
+      <div id="turn-badge">TURN 1</div>
+      <div id="message">Your move, Lantern Keeper.</div>
+      <div id="resonance-track" title="Suits played this turn"></div>
+      <button id="end-turn" type="button">END TURN ⏎</button>
+    </div>
+
+    <section id="you-board" class="board" aria-label="Your board"></section>
+
+    <!-- Player strip -->
+    <footer id="you-strip" class="strip">
+      <div class="hero-card" id="you-hero">
+        <div class="hero-face" id="you-face">🕯️</div>
+        <div class="hero-meta">
+          <div class="hero-name">YOU · LANTERN KEEPER</div>
+          <div class="life-bar"><div class="life-fill you-fill" id="you-life-fill"></div></div>
+          <div class="hero-sub"><span class="life-num" id="you-life">24</span><span class="life-heart">♥</span>
+            <span class="aether-label">AETHER</span><span id="aether-gems"></span></div>
+        </div>
+      </div>
+      <div id="you-hand" aria-label="Your hand"></div>
+      <div class="deck-pile" id="you-deck"><div class="deck-back you-back"></div><div class="deck-count" id="you-deck-count">21</div><div class="deck-label">YOUR<br>DECK</div></div>
+    </footer>
+
+    <div id="fx-layer"></div>
+    <div id="banner" class="hidden"></div>
+
+    <!-- Title screen -->
+    <div id="title-screen" class="screen">
+      <div class="title-kicker">A DUEL OF THE FOUR CURRENTS</div>
+      <h1 id="game-title">EMBER<span>FALL</span></h1>
+      <div id="title-fan"></div>
+      <div class="title-rules">
+        <div class="rule"><b>▲ Spark</b> hits the hero · <b>● Mend/Draw</b> sustains · <b>◆ Swift</b> strikes at once · <b>■ Guard</b> blocks. Others strike next turn.</div>
+        <div class="rule"><b>RESONANCE</b> — a second card of the same suit in one turn enters <b>+2/+2</b>. Hold pairs, strike hard.</div>
+        <div class="rule"><b>COUNTER-CURRENT</b> — ▲ beats ■ beats ◆ beats ● beats ▲ for <b>+1 damage</b>. ■ Root guards must fall first.</div>
+      </div>
+      <button id="play-button" type="button">⚔ &nbsp;DUEL THE ASHEN WARDEN</button>
+      <div class="controls-hint">Mouse: click a card to play it · click a ready creature, then its target &nbsp;|&nbsp; Keys: 1–8 select · Enter play/strike · ←/→ aim · Space end turn</div>
+    </div>
+
+    <!-- End screen -->
+    <div id="end-screen" class="screen hidden">
+      <div id="end-emblem">🏆</div>
+      <h1 id="end-title">VICTORY</h1>
+      <p id="end-flavour">The lanterns burn bright again.</p>
+      <div id="end-stats"></div>
+      <button id="again-button" type="button">↻ &nbsp;DUEL AGAIN</button>
+      <div class="controls-hint">Press Enter to duel again</div>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
